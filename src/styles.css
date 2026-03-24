@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Noto Sans Arabic", sans-serif;
+  --font-serif: "Manrope", "Noto Sans Arabic", sans-serif;
+  --color-background: #07111d;
+  --color-foreground: #edf2fb;
+  --color-card: #0d1728;
+  --color-card-foreground: #edf2fb;
+  --color-popover: #0d1728;
+  --color-popover-foreground: #edf2fb;
+  --color-primary: #e87428;
+  --color-primary-foreground: #fff9f4;
+  --color-secondary: #11243b;
+  --color-secondary-foreground: #d9e7f7;
+  --color-muted: #122033;
+  --color-muted-foreground: #8ca1bb;
+  --color-accent: #0f3958;
+  --color-accent-foreground: #dff5ff;
+  --color-destructive: #7f1d1d;
+  --color-destructive-foreground: #fecaca;
+  --color-border: rgba(146, 168, 196, 0.18);
+  --color-input: rgba(146, 168, 196, 0.18);
+  --color-ring: rgba(56, 189, 248, 0.4);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background text-foreground;
+  }
+
+  body {
+    @apply min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.14),transparent_30%),radial-gradient(circle_at_top_right,rgba(232,116,40,0.16),transparent_28%),linear-gradient(160deg,#07111d_0%,#0a1422_44%,#101d31_100%)] text-foreground antialiased;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  textarea {
+    field-sizing: content;
+  }
+}
+
+@layer utilities {
+  .surface-panel {
+    @apply rounded-2xl border border-white/8 bg-[linear-gradient(180deg,rgba(12,20,34,0.94),rgba(10,17,29,0.88))] shadow-[0_10px_30px_rgba(2,6,23,0.22)];
+  }
+
+  .hero-glow {
+    @apply relative overflow-hidden rounded-2xl border border-white/8 bg-[linear-gradient(135deg,rgba(15,23,42,0.88),rgba(11,18,32,0.78))] shadow-[0_12px_30px_rgba(2,6,23,0.24)];
+  }
+
+  .hero-glow::after {
+    content: "";
+    @apply pointer-events-none absolute -right-24 -bottom-28 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(232,116,40,0.16),transparent_65%)];
+  }
+
+  .token {
+    @apply transition-colors;
+  }
+
+  .token-key {
+    color: #7dd3fc;
+  }
+
+  .token-string {
+    color: #86efac;
+  }
+
+  .token-number {
+    color: #fbbf24;
+  }
+
+  .token-boolean {
+    color: #f472b6;
+  }
+
+  .token-keyword {
+    color: #c4b5fd;
+  }
+}
